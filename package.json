@@ -1,0 +1,20 @@
+{
+  "name": "tlp-mobile",
+  "version": "1.0.0",
+  "description": "TLP — процедури керівництва військами (інженерні війська). Офлайн-застосунок Android/iOS на Capacitor.",
+  "private": true,
+  "scripts": {
+    "test": "node tests/smoke.js",
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0"
+  }
+}
