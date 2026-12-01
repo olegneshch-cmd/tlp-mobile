@@ -68,6 +68,7 @@ jobs:
       - name: Build macOS DMG
         run: |
           cd electron
+          npm run build
           npm install
           npx electron-builder --mac dmg --universal -c.mac.identity=null
 
