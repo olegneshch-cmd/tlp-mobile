@@ -46,3 +46,33 @@ jobs:
         with:
           name: tlp-mobile-iOS
           path: tlp-mobile-iOS.ipa
+  build-mac:
+    name: Build Desktop App (macOS)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies and Electron
+        run: |
+          npm install
+          npm install @capacitor-community/electron
+          npx cap add @capacitor-community/electron || true
+          npx cap sync @capacitor-community/electron
+
+      - name: Build macOS DMG
+        run: |
+          cd electron
+          npm install
+          npx electron-builder --mac dmg --universal -c.mac.identity=null
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tlp-mobile-macOS
+          path: electron/dist/*.dmg
